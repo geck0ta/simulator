@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission Control | Briefing</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="progress-container">
+      <div class="progress-dots">
+        <span class="dot active" data-phase="briefing" aria-label="Mission Briefing" title="Mission Briefing"></span>
+        <span class="dot" data-phase="builder" aria-label="Rocket Builder" title="Rocket Builder"></span>
+        <span class="dot" data-phase="prelaunch" aria-label="Pre-launch Check" title="Pre-launch Check"></span>
+        <span class="dot" data-phase="launch" aria-label="Launch" title="Launch"></span>
+        <span class="dot" data-phase="debrief" aria-label="Debrief" title="Debrief"></span>
+      </div>
+      <div class="progress-step" aria-label="Current phase: Mission Briefing">Briefing → Builder → Pre-Launch → Launch → Debrief</div>
+    </div>
+    <div class="mission-clock" id="missionClock">T+00:00:00</div>
+  </header>
+
+  <main>
+    <section id="phase-briefing" class="phase-container active"></section>
+    <section id="phase-builder" class="phase-container"></section>
+    <section id="phase-prelaunch" class="phase-container"></section>
+    <section id="phase-launch" class="phase-container"></section>
+    <section id="phase-debrief" class="phase-container"></section>
+    <section id="phase-compare" class="phase-container"></section>
+    <section id="phase-library" class="phase-container"></section>
+  </main>
+
+  <canvas id="ambient" class="ambient" aria-hidden="true"></canvas>
+
+  <script type="module" src="main.js"></script>
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));</script>
+</body>
+</html>
